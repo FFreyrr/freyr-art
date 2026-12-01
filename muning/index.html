@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fefaf9">
+<title>Muning 家庭健康戒指 · 王裕设计作品集</title>
+<meta name="description" content="从家庭简报、24 小时状态环，到共享提醒与家庭权限。王裕的 Muning 家庭健康戒指 UI 与视觉系统设计案例。">
+<link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" type="font/woff2" href="assets/playfair.woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="assets/cover-hand-fair-768.webp 768w, assets/cover-hand-fair-1024.webp 1024w" imagesizes="(max-width:740px) min(138vw, 85svh, 650px), min(88svh, 64vw, 1050px)" type="image/webp" fetchpriority="high"><link rel="stylesheet" href="style.css?v=67"><script src="app.js?v=36" defer></script><script src="report-motion.js?v=2" defer></script><script src="cover-motion.js?v=34" defer></script>
+</head>
+<body>
+<a class="skip" href="#overview">跳到项目介绍</a>
+<header class="sitebar"><div class="bar-inner">
+<a class="brand" href="#top" aria-label="Muning 返回封面"><img src="assets/mark.svg" width="25" height="26" alt=""><span>Muning</span></a>
+<nav aria-label="章节导航"><a href="#overview">项目简介</a><a href="#family">家庭</a><a href="#alerts">提醒</a></nav>
+<details class="design-menu"><summary>设计系统</summary><div class="menu-links" role="navigation" aria-label="设计系统目录"><a href="#logo">Logo</a><a href="#components">Icon与组件库</a></div></details>
+
+</div></header>
+<main>
+<section id="top" class="cover" aria-labelledby="cover-title">
+  <div class="cover-spread">
+    <div class="cover-backgrounds" aria-hidden="true">
+      <div class="cover-bg cover-bg-family"></div>
+      <div class="cover-bg cover-bg-alerts"></div>
+      <div class="cover-bg cover-bg-me"></div>
+    </div>
+    <div class="cover-copy">
+      <h1 id="cover-title">家庭健康戒指<br>MuningRing AppUI设计</h1>
+      <div class="cover-credit">
+        <span>王裕 / 团队作品</span><span>UI 与视觉系统</span><time datetime="2026-05">2026.05</time>
+        <span class="cover-partner">合作方　Muning Ring空间折叠智能（深圳）有限公司</span>
+      </div>
+    </div>
+    <div class="cover-composition">
+      <div class="cover-cards" aria-hidden="true">
+        <div class="cover-deck cover-deck-family">
+          <div class="cover-card cover-left-upper family-slice" style="--slice-y:1023">
+            <img src="assets/family.webp?v=2" decoding="async" alt="">
+          </div>
+          <div class="cover-card cover-right-upper family-slice" style="--slice-y:1472">
+            <img src="assets/family.webp?v=2" decoding="async" alt="">
+          </div>
+          <div class="cover-card cover-left-lower family-slice" style="--slice-y:1247">
+            <img src="assets/family.webp?v=2" decoding="async" alt="">
+          </div>
+          <div class="cover-card cover-right-lower family-slice" style="--slice-y:1925">
+            <img src="assets/family.webp?v=2" decoding="async" alt="">
+          </div>
+        </div>
+        <div class="cover-deck cover-deck-alerts">
+          <div class="cover-card cover-left-upper cover-card-inset">
+            <img src="assets/alert-timeline.webp" width="780" height="300" decoding="async" alt="">
+          </div>
+          <div class="cover-card cover-right-upper cover-card-inset">
+            <img src="assets/filter-alerts.webp" width="928" height="93" decoding="async" alt="">
+          </div>
+        </div>
+        <div class="cover-deck cover-deck-me">
+          <div class="cover-card cover-left-upper cover-card-tall cover-night-ring">
+            <img src="assets/me-dark-device-card.webp" width="756" height="542" decoding="async" alt="">
+          </div>
+          <div class="cover-card cover-right-upper cover-card-inset">
+            <img src="assets/me-dark-vibration.webp" width="708" height="482" decoding="async" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="cover-art">
+        <img class="cover-image" src="assets/cover-hand-fair-1024.webp" srcset="assets/cover-hand-fair-768.webp 768w, assets/cover-hand-fair-1024.webp 1024w" sizes="(max-width:740px) min(138vw, 85svh, 650px), min(88svh, 64vw, 1050px)" width="1024" height="1536" fetchpriority="high" alt="手持手机展示Muning界面">
+        <div class="cover-display">
+          <div class="cover-page-window">
+            <div class="cover-page-canvas">
+              <div class="cover-family-base" aria-hidden="true"><img src="assets/family.webp?v=2" width="780" height="2356" alt=""></div>
+              <img class="cover-screen-alerts" src="assets/alerts.webp" width="780" height="2178" decoding="async" alt="">
+              <img class="cover-screen-me" src="assets/me-dark.webp" width="780" height="3020" decoding="async" alt="">
+              <div class="cover-demo" hidden>
+                <img class="demo-home" alt="">
+                <div class="demo-route" hidden>
+                  <img class="demo-destination" alt=""><div class="demo-pinned-header"></div>
+                  <div class="demo-member" data-view-mode="day" hidden inert>
+                    <div class="member-reader" role="region" aria-label="Mom的成员详情，可上下滚动" tabindex="0">
+                      <div class="member-heading"></div>
+                      <div class="member-switch" role="group" aria-label="Mom的视图">
+                        <button type="button" data-member-view="day" aria-label="Day View" aria-pressed="true"></button>
+                        <button type="button" data-member-view="report" aria-label="Report" aria-pressed="false"></button>
+                      </div>
+                      <div class="member-content member-day"><img src="assets/day.webp" width="780" height="2516" alt="Mom的24小时状态和当天指标"></div>
+                      <div class="member-content member-report" hidden><img src="assets/report.webp" width="1170" height="7833" alt="Mom的健康报告，包括睡眠、心率和活动图表" decoding="async"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="demo-tap"></div>
+              </div>
+            </div>
+          </div>
+          <span class="cover-island" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div class="cover-controls">
+      <div class="cover-app-nav" role="group" aria-label="App底部导航" hidden>
+        <span class="cover-app-pill" aria-hidden="true"></span>
+        <button type="button" class="cover-app-tab" lang="en" data-cover-tab="family" aria-label="Family" aria-pressed="true">
+          <svg aria-hidden="true"><use href="assets/cover-nav-labels.svg#family"></use></svg>
+        </button>
+        <button type="button" class="cover-app-tab" lang="en" data-cover-tab="alerts" aria-label="Alerts" aria-pressed="false">
+          <svg aria-hidden="true"><use href="assets/cover-nav-labels.svg#alerts"></use></svg>
+        </button>
+        <button type="button" class="cover-app-tab" lang="en" data-cover-tab="me" aria-label="Me" aria-pressed="false">
+          <svg aria-hidden="true"><use href="assets/cover-nav-labels.svg#me"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="family-chapters" role="group" aria-label="Family 家庭">
+<section id="overview" class="overview shell roomy">
+<header class="chapter-head">
+  <div class="page-title"><h2>项目简介</h2><span lang="en">Project Overview</span></div>
+  <p>Muning是一款面向欧洲与新加坡市场的家庭健康戒指App。戒指记录睡眠、活动和日常体征。家人从首页查看彼此的近况，在成员详情中查阅当天状态和健康报告，也可以给家人发送提醒，并设置各自的数据访问权限。</p>
+</header>
+<div class="route-line"><a href="#family"><b>Family</b><span>家庭首页</span></a><a href="#alerts"><b>Alerts</b><span>提醒页</span></a><a href="#circle"><b>Me</b><span>个人页</span></a></div>
+</section>
+
+<section id="family" class="family chapter">
+<div class="shell"><header class="chapter-head">
+  <div class="page-title"><h2>家庭首页</h2><span lang="en">Family</span></div>
+  <p>首页从上到下依次展示家庭简报、成员头像和关注列表。简报指出当天需要留意的家人，成员卡并列显示心率、血氧与体温。点选成员即可查看个人数据，首次使用时可从空状态添加家人。</p>
+</header>
+<article class="feature-tile feature-watch" id="features">
+    <header><h3>家庭简报</h3><p>今天谁需要多留意？Beatrice头像旁的感叹号，与关注列表里的CHECK标记相互对应。</p></header>
+    <div class="feature-still family-still">
+      <img class="feature-portraits" src="assets/avatars.webp?v=2" width="1032" height="288" loading="lazy" alt="五位家庭成员中，只有Beatrice的头像带橙色感叹号">
+      <img class="feature-check" src="assets/watch.webp" width="1050" height="336" loading="lazy" alt="Aunt Beatrice的关注卡显示CHECK及三项体征">
+    </div>
+  </article>
+<div class="chapter-switch" role="tablist" aria-label="家庭首页界面切换"><button type="button" id="tab-family" role="tab" data-chapter-view="family" aria-controls="panel-family" aria-selected="true" tabindex="0">家庭首页</button>
+<button type="button" id="tab-empty" role="tab" data-chapter-view="empty" aria-controls="panel-family" aria-selected="false" tabindex="-1">首页空状态</button>
+<button type="button" id="tab-invite" role="tab" data-chapter-view="invite" aria-controls="panel-family" aria-selected="false" tabindex="-1">添加家庭成员</button></div>
+<div class="family-art" data-family-view="family" role="tabpanel" id="panel-family" aria-labelledby="tab-family">
+
+<div class="fam-note f-one"><div class="family-original-note"><h3>家庭简报</h3><p>显示当天需要关注的家人。</p></div></div>
+<div class="fam-note f-two"><figure class="lift avatars"><img loading="lazy" src="assets/avatars.webp?v=2" alt="家庭成员头像，Beatrice 的橙色感叹号表示需要留意"></figure><h3>成员头像</h3><p>右下角标记成员状态。</p></div>
+<div class="family-frame">
+  <div class="family-page paper-screen" data-view="family"><img src="assets/family.webp?v=2" width="780" height="2356" alt="家庭首页完整设计稿"></div>
+  <div class="family-page paper-screen" data-view="empty" inert aria-hidden="true"><img src="assets/empty.webp" width="780" height="1740" alt="首页空状态完整设计稿"></div>
+  <div class="family-page paper-screen" data-view="invite" inert aria-hidden="true"><img src="assets/invite.webp" width="780" height="1884" alt="添加家庭成员完整设计稿"></div>
+</div>
+<div class="fam-note f-three"><figure class="lift member"><img loading="lazy" src="assets/watch.webp" alt="Aunt Beatrice 的成员卡，含 Check 标记、心率、血氧和体温"></figure><h3>关注列表</h3><p>CHECK标记需要留意的成员。</p></div>
+<div class="fam-note f-four"><h3>底部导航</h3><p>家庭、提醒、个人三个入口。</p></div>
+<div class="family-guides" data-guides="empty" hidden>
+  <div data-target="214 335 353" data-side="left"><strong>自己的头像</strong><p>还没有成员时，首页显示自己。</p></div>
+  <div data-target="234 680 699"><strong>添加家庭成员</strong><p>从关注列表邀请第一位家人。</p></div>
+</div>
+<div class="family-guides" data-guides="invite" hidden>
+  <div data-target="331 291 306"><strong>关注请求</strong><p>在这里接受或拒绝请求。</p></div>
+  <div data-target="75 563 585" data-side="left"><strong>复制邀请码</strong><p>把自己的邀请码发给家人。</p></div>
+  <div data-target="351 739 739"><strong>扫描二维码</strong></div>
+  <div data-target="351 806 806"><strong>输入邀请码</strong></div>
+  <div data-target="351 872 872"><strong>分享链接</strong></div>
+</div>
+</div>
+
+
+</div></section>
+
+<section id="daily" class="daily chapter" aria-labelledby="day-title">
+  <div class="shell">
+    <div class="day-intro"><header class="chapter-head">
+      <div class="page-title"><h2 id="day-title">当天状态</h2><span lang="en">Day View</span></div>
+      <p>Day View用24小时状态环串起Mom的入睡、运动和签到记录，环下方列出五项当天读数。切到Report，可以沿着图表查看一夜的睡眠分期和当天的心率变化。</p>
+    </header>
+<figure class="day-intro-photo"><img src="assets/metric-detail.webp" width="1472" height="1962" loading="lazy" alt="当天指标的手机特写，状态环下依次列出五项读数"></figure></div>
+    <div class="chapter-switch" role="tablist" aria-label="当天状态视图切换"><button type="button" id="tab-day" role="tab" data-chapter-view="day" aria-controls="panel-day" aria-selected="true" tabindex="0">Day View</button>
+<button type="button" id="tab-report" role="tab" data-chapter-view="report" aria-controls="panel-day" aria-selected="false" tabindex="-1">Report</button></div>
+<div class="day-spread" data-flip-stage role="tabpanel" id="panel-day" aria-labelledby="tab-day">
+  <div class="daily-stack daily-screens">
+    <figure class="day-original" data-chapter-layer="day">
+      <figcaption lang="en">Day View</figcaption>
+      <img src="assets/day.webp" width="780" height="2516" loading="lazy" alt="Mom的Today完整界面，从成员状态、24小时状态环到五项读数">
+    </figure>
+    <figure class="day-original" data-chapter-layer="report" inert aria-hidden="true">
+      <figcaption lang="en">Report</figcaption>
+      <div class="report-reader" role="region" aria-label="完整健康报告，可上下滚动阅读" tabindex="0">
+        <img src="assets/report.webp" width="1170" height="7833" loading="lazy" alt="Mom的Report完整界面，依次展示睡眠、心率、血氧、体温和活动">
+      </div>
+    </figure>
+  </div>
+  <div class="daily-stack daily-details">
+    <div class="day-components" data-chapter-layer="day">
+      <figure class="day-dial"><figcaption>24小时状态环</figcaption>
+        <svg class="status-dial" viewBox="0 0 340 340" fill="none" role="img" aria-label="24小时状态环，标出入睡、运动、签到与饮水记录，中央显示Stable">
+          <defs>
+            <mask id="day-ring-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="340">
+              <circle class="dial-sweep" cx="175.5" cy="180.5" r="117" pathLength="1" stroke="white" stroke-width="38" stroke-dasharray="1 1" transform="rotate(-90 175.5 180.5)"/>
+            </mask>
+          </defs>
+          <circle class="dial-track" cx="175.5" cy="180.5" r="117" stroke="#f4eceb" stroke-width="24"/>
+          <use href="assets/clock.svg?v=2#dial-bands" mask="url(#day-ring-reveal)"/>
+          <use href="assets/clock.svg?v=2#dial-hours"/>
+          <use class="dial-event" style="--appear:.26s" href="assets/clock.svg?v=2#dial-sleep"/>
+          <g class="dial-event" style="--appear:.85s"><use href="assets/clock.svg?v=2#dial-exercise"/><use href="assets/clock.svg?v=2#dial-exercise-time"/></g>
+          <use class="dial-event" style="--appear:1s" href="assets/clock.svg?v=2#dial-activity"/>
+          <use class="dial-event" style="--appear:1.21s" href="assets/clock.svg?v=2#dial-check-in"/>
+          <use class="dial-event" style="--appear:1.49s" href="assets/clock.svg?v=2#dial-water"/>
+          <use class="dial-event" style="--appear:1.6s" href="assets/clock.svg?v=2#dial-status"/>
+        </svg>
+      </figure>
+      <figure class="day-metrics"><figcaption>当天指标</figcaption>
+        <img src="assets/metric-list.webp" width="1050" height="1068" loading="lazy" alt="睡眠7小时20分、心率112 BPM、血氧97%、体温36.7°C、活动2587步">
+      </figure>
+    </div>
+    <div class="daily-report-cards" data-chapter-layer="report" inert aria-hidden="true">
+      <figure data-report-chart="sleep"><img src="assets/report-card-sleep.webp" width="1170" height="1623" loading="lazy" alt="Sleep：睡眠时间轴与各阶段的占比和时长"></figure>
+      <figure data-report-chart="heart"><img src="assets/report-card-heart.webp" width="1170" height="1235" loading="lazy" alt="Heart rate：心率峰值及最高、平均和最低心率"></figure>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="report-carousel" class="chapter report-spread" aria-labelledby="report-story-title">
+  <div class="shell"><div class="feature-tile feature-sleep report-intro">
+    <header><div class="page-title"><h2 id="report-story-title">健康报告</h2><span lang="en">Report</span></div>
+    <p>昨晚睡了7小时20分。时间轴记录了深睡、浅睡、REM和清醒的先后。下方五张报告卡可分别查看睡眠、心率、血氧、体温与活动。</p></header>
+    <div class="feature-still sleep-still">
+      <div class="feature-hypnogram"><img src="assets/report-card-sleep.webp" width="1170" height="1623" loading="lazy" alt="原版Sleep报告中的一夜睡眠分期图"></div>
+    </div>
+  </div></div>
+  <div class="report-strip">
+    <figure data-report-chart="heart"><img src="assets/report-card-heart.webp" width="1170" height="1235" loading="lazy" alt="心率曲线与最高、平均、最低心率"></figure>
+    <figure data-report-chart="oxygen"><img src="assets/report-card-oxygen.webp" width="1170" height="1233" loading="lazy" alt="血氧曲线与当天读数"></figure>
+    <figure data-report-chart="sleep"><img src="assets/report-card-sleep.webp" width="1170" height="1623" loading="lazy" alt="睡眠分期与各阶段时长"></figure>
+    <figure data-report-chart="temperature"><img src="assets/report-card-temperature.webp" width="1170" height="1233" loading="lazy" alt="体温曲线与当天读数"></figure>
+    <figure data-report-chart="activity"><img src="assets/report-card-activity.webp" width="1170" height="1120" loading="lazy" alt="活动分布、步数、距离与消耗"></figure>
+  </div>
+</section>
+
+</div>
+
+<section id="alerts" class="alerts chapter"><div class="shell">
+<header class="chapter-head">
+  <div class="page-title"><h2>提醒页</h2><span lang="en">Alerts</span></div>
+  <p>提醒列表可以按健康、事件或设备筛选。每条记录列出接收人、来源和时间。打开久坐提醒后，时间线显示何时触发了通知，留言区保留家人的回应。</p>
+</header>
+<article class="feature-tile feature-inactivity">
+    <header><h3>久坐提醒</h3><p>一条久坐通知发出后，家人可以在同一事件下留言，告诉彼此谁已经打过电话。</p></header>
+    <div class="feature-still message-still">
+      <div class="feature-conversation"><img src="assets/event.webp" width="780" height="2128" loading="lazy" alt="事件详情中，家人留言说已给爸爸打过电话，他正在看书"></div>
+      <img class="feature-notice" src="assets/alert-inactive.webp" width="1146" height="450" loading="lazy" alt="提醒列表里的久坐通知">
+    </div>
+  </article>
+<div class="chapter-switch" role="tablist" aria-label="提醒页面切换">
+  <button type="button" id="tab-alerts" role="tab" data-chapter-view="alerts" aria-controls="panel-alerts" aria-selected="true" tabindex="0">提醒列表与事件详情</button>
+  <button type="button" id="tab-alertform" role="tab" data-chapter-view="alertform" aria-controls="panel-alerts" aria-selected="false" tabindex="-1">新建提醒与归档恢复</button>
+</div>
+<div class="alerts-board alert-guide-board" role="tabpanel" id="panel-alerts" data-flip-stage aria-labelledby="tab-alerts">
+  <div class="alert-stack alert-list-stack">
+    <figure class="alert-plate alert-alerts" data-chapter-layer="alerts">
+      <div class="alert-artwork">
+        <div class="alert-face paper-screen"><img src="assets/alerts.webp" width="780" height="2178" loading="lazy" alt="按健康、事件和设备筛选的提醒列表"></div>
+        <ul class="alert-notes" aria-label="提醒列表功能说明">
+          <li class="alert-pin" style="--left-anchor:5.5%;--right-anchor:83.5%;--at:12.7%"><span>按类型筛选</span></li>
+          <li class="alert-pin alert-record-pin" style="--left-anchor:6%;--right-anchor:92%;--at:21.6%"><span>久坐提醒</span></li>
+        </ul>
+      </div>
+      <figcaption>提醒列表</figcaption>
+      <img class="alert-sample alert-record" src="assets/alert-inactive.webp" width="1146" height="450" loading="lazy" alt="久坐提醒卡，显示接收人、来源、10:15及提醒内容">
+    </figure>
+    <figure class="alert-plate alert-alertform" data-chapter-layer="alertform" inert aria-hidden="true">
+      <div class="alert-artwork">
+        <div class="alert-face paper-screen"><img src="assets/alertform.webp" width="585" height="1304" loading="lazy" alt="新建提醒表单，含接收人、备注、提醒类型和重复周期"></div>
+        <ul class="alert-notes" aria-label="新建提醒功能说明">
+          <li class="alert-pin" style="--left-anchor:6%;--right-anchor:94%;--at:40.4%"><span>选择接收人</span></li>
+          <li class="alert-pin" style="--left-anchor:6%;--right-anchor:94%;--at:65.4%"><span>选择提醒类型</span></li>
+          <li class="alert-pin" style="--left-anchor:6%;--right-anchor:90%;--at:85.6%"><span>设置重复周期</span></li>
+          <li class="alert-pin" style="--left-anchor:22%;--right-anchor:78%;--at:94.4%"><span>创建提醒</span></li>
+        </ul>
+      </div>
+      <figcaption>新建提醒</figcaption>
+    </figure>
+  </div>
+  <div class="alert-stack alert-detail-stack">
+    <figure class="alert-plate alert-event" data-chapter-layer="alerts">
+      <div class="alert-artwork">
+        <div class="alert-face paper-screen"><img src="assets/event.webp" width="780" height="2128" loading="lazy" alt="久坐提醒详情，包括两条时间线记录及三条家庭留言"></div>
+        <ul class="alert-notes" aria-label="事件详情功能说明">
+          <li class="alert-pin" style="--left-anchor:7%;--right-anchor:88%;--at:54.1%"><span>10:15<br>久坐触发通知</span></li>
+          <li class="alert-pin alert-reply-pin" style="--left-anchor:7%;--right-anchor:59%;--at:61.9%"><span>在留言区回复家人</span></li>
+        </ul>
+      </div>
+      <figcaption>事件详情</figcaption>
+      <svg class="alert-sample alert-reply" viewBox="32 1272 716 780" role="img" aria-label="完整的家庭留言区，含你、妈妈和Beatrice的三条留言、头像、发送时间及底部回复输入框">
+        <image href="assets/event.webp" width="780" height="2128"/>
+      </svg>
+    </figure>
+    <figure class="alert-plate alert-archived" data-chapter-layer="alertform" inert aria-hidden="true">
+      <div class="alert-artwork">
+        <div class="alert-face paper-screen"><img src="assets/archived.webp" width="585" height="1304" loading="lazy" alt="归档提醒列表及每条记录的Restore操作"></div>
+        <ul class="alert-notes" aria-label="归档与恢复功能说明">
+          <li class="alert-pin" style="--left-anchor:91%;--right-anchor:94%;--at:16.0%"><span>归档入口</span></li>
+          <li class="alert-pin" style="--left-anchor:80%;--right-anchor:90%;--at:24.0%"><span>恢复这条提醒</span></li>
+        </ul>
+      </div>
+      <figcaption>归档与恢复</figcaption>
+    </figure>
+  </div>
+</div>
+</div></section>
+
+<section id="circle" class="circle chapter"><div class="shell">
+<header class="chapter-head">
+  <div class="page-title"><h2>个人页</h2><span lang="en">Me</span></div>
+  <p>个人页汇总戒指的连接状态、电量、佩戴天数和固件版本。家庭权限按成员分别设置，关注列表集中处理关注请求。</p>
+</header>
+<div class="profile-features">
+<article class="feature-tile feature-vibration">
+    <header><h3>戒指振动</h3><p>来电和提醒各有一个振动开关。戴上戒指，点一下Try，就能试试手上的振感。</p></header>
+    <div class="feature-still vibration-still">
+      <img class="feature-ring" src="assets/me-ring.webp" width="733" height="900" loading="lazy" alt="Muning银色戒指与内侧传感器">
+      <img class="feature-controls" src="assets/me-dark-vibration.webp" width="708" height="482" loading="lazy" alt="夜间模式下的来电振动、提醒振动和试振设置">
+    </div>
+  </article>
+  <article class="feature-tile feature-sharing">
+    <header><h3>家庭权限</h3><p>想让Mom看健康报告，也可以把当天状态留给自己。三项数据分别设定，点开成员就能看到她的查看权限。</p></header>
+    <div class="feature-still sharing-still"><img src="assets/member-permissions.webp" width="780" height="624" loading="lazy" alt="Mom的权限卡，Today data关闭，Report data和History data开启"></div>
+  </article>
+</div>
+<div class="journey">
+  <div class="journey-figure"><div class="profile-reader is-scrollable" role="region" aria-label="个人页，可上下滚动阅读" tabindex="0"><div class="journey-screen crop-screen"><img id="journey-img" width="780" height="3020" loading="lazy" src="assets/me.webp" alt="个人页"></div></div></div>
+  <figure class="journey-inset" aria-live="polite">
+    <svg class="journey-sample" viewBox="40 330 700 486" aria-hidden="true"><image href="assets/me.webp" width="780" height="3020"/></svg>
+    <figcaption id="journey-inset-caption">设备状态卡</figcaption>
+  </figure>
+  <svg class="journey-guide" aria-hidden="true"><path/><circle r="2.5"/></svg>
+</div>
+<div class="journey-options" role="group" aria-label="查看个人页及下级页面">
+  <i class="journey-pill" aria-hidden="true"></i>
+  <button class="journey-choice selected" data-journey="me" aria-pressed="true">个人页</button>
+  <button class="journey-choice" data-journey="me-dark" aria-pressed="false">夜间主题</button>
+  <button class="journey-choice" data-journey="access" aria-pressed="false">家庭权限</button>
+  <button class="journey-choice" data-journey="following" aria-pressed="false">关注列表</button>
+</div>
+</div></section>
+
+<div class="design-library" id="system">
+<nav class="library-nav" aria-label="设计系统章节"><div class="shell"><span class="library-nav-name">设计系统</span><a href="#logo">Logo</a><a href="#components">Icon与组件库</a></div></nav>
+<section id="logo" class="chapter system-group" aria-labelledby="logo-title"><div class="shell">
+  <header class="chapter-head"><div class="page-title"><h2 id="logo-title">Logo</h2></div>
+    <p>Muning标志用一圈大小渐变的圆润形块围出戒指的轮廓，在家庭首页与字标并排使用。</p></header>
+  <div class="logo-sheet">
+      <figure class="signature"><div class="signature-art"><img src="assets/mark.svg" loading="lazy" alt="Muning 环形标志，由大小不同的圆润形块相连而成"></div><figcaption>品牌标志</figcaption></figure>
+      <div class="brand-context">
+        <div class="brand-status-bar" role="img" aria-label="家庭首页顶部的Muning标志、同步时间及电量"><svg viewBox="78 29 776 111" aria-hidden="true" focusable="false"><image href="assets/family-heading.webp" width="932" height="416"/></svg></div>
+      </div>
+    </div>
+
+</div></section>
+<section id="components" class="chapter system-group" aria-labelledby="components-title"><div class="shell">
+  <header class="chapter-head"><div class="page-title"><h2 id="components-title">Icon与组件库</h2><span lang="en">Icons &amp; Components</span></div>
+    <p>头像区分家庭成员，指标与提醒图标帮助辨认数据类型。这些图形也出现在导航、筛选器和成员卡里，和文字、读数及选中态配合使用。</p></header>
+  <section id="icons" class="system-subgroup" aria-labelledby="icons-title"><h3 id="icons-title">Icon设计</h3>
+  <figure class="portrait-panel"><figcaption><h3>家庭成员头像</h3></figcaption>
+      <div class="portrait-rows"><img loading="lazy" src="assets/avatars.webp?v=2" alt="家庭头像状态示例，Beatrice 显示橙色感叹号，其余成员显示绿色对勾"></div>
+    </figure>
+    <div class="icon-specimens">
+      <figure><div class="icon-art vitals"><img loading="lazy" src="assets/icon-sleep.webp" alt="睡眠"><img loading="lazy" src="assets/icon-heart.webp" alt="心率"><img loading="lazy" src="assets/icon-oxygen.webp" alt="血氧"><img loading="lazy" src="assets/icon-temp.webp" alt="体温"><img loading="lazy" src="assets/icon-activity.webp" alt="活动"></div><figcaption><small>32 × 32 px</small><h3>体征与活动</h3></figcaption></figure>
+      <figure><div class="icon-art actions"><img loading="lazy" src="assets/action-back.webp" alt="返回"><img loading="lazy" src="assets/action-alert.webp" alt="新建提醒"></div><figcaption><small>40 × 40 px</small><h3>操作按钮</h3></figcaption></figure>
+      <figure><div class="icon-art notification"><img loading="lazy" src="assets/alert-icon.webp" alt="体温变化提醒使用的温度计图标"></div><figcaption><small>48 × 48 px</small><h3>提醒类型</h3></figcaption></figure>
+    </div>
+  </section>
+  <section class="system-subgroup" aria-labelledby="controls-title"><h3 id="controls-title">组件库</h3>
+  <div class="controls-sheet">
+      <figure class="navigation-sample"><figcaption><h3>底部导航</h3></figcaption><div class="nav-states">
+        <img loading="lazy" src="assets/nav-family.webp" alt="Family 选中">
+        <img loading="lazy" src="assets/nav-alerts.webp" alt="Alerts 选中">
+        <img loading="lazy" src="assets/nav-me.webp" alt="Me 选中">
+      </div></figure>
+      <figure class="control-sample"><figcaption><h3>视图切换</h3></figcaption><div class="segment-states"><img loading="lazy" src="assets/switch-day.webp" alt="Day View 选中"><img loading="lazy" src="assets/switch-report.webp" alt="Report 选中"></div></figure>
+      <figure class="control-sample"><figcaption><h3>提醒筛选</h3></figcaption><img loading="lazy" class="filters-example" src="assets/filter-alerts.webp" alt="All、Health、Events 和 Device 四个筛选标签与计数"></figure>
+    </div>
+    <div class="card-specimens">
+      <figure><div class="card-art"><img loading="lazy" src="assets/watch.webp" alt="Beatrice 的成员卡原稿"></div><figcaption><h3>成员卡</h3></figcaption></figure>
+      <figure><div class="card-art"><img loading="lazy" src="assets/metric-list.webp" alt="Day View 五行指标及读数，心率行带有 CHECK 标记"></div><figcaption><h3>当天指标列表</h3></figcaption></figure>
+      <figure><div class="card-art alert-variants"><img loading="lazy" src="assets/alert-inactive.webp" alt="久坐提醒的标题、对象、来源与时间"><img loading="lazy" src="assets/alert-temperature.webp" alt="体温变化提醒的标题、对象、来源与时间"></div><figcaption><h3>提醒卡</h3></figcaption></figure>
+    </div>
+  </section>
+</div></section>
+</div>
+
+<section id="closing" class="closing-scene" aria-labelledby="closing-title">
+  <header class="closing-heading" lang="en">
+    <h2 id="closing-title">Care, kept close</h2>
+    <p>A quiet way to know your family is well.</p>
+  </header>
+  <figure class="closing-devices" role="img" aria-label="Muning银色健康戒指与手机俯视样机。戒指内侧可见传感器，手机屏幕中央显示Muning开屏标志。">
+    <div class="closing-ring" aria-hidden="true">
+      <img src="assets/me-ring.webp" width="733" height="900" loading="lazy" decoding="async" alt="">
+    </div>
+    <div class="closing-phone" aria-hidden="true">
+      <div class="closing-glass">
+        <img src="assets/mark.svg" width="31" height="32" loading="lazy" alt="">
+      </div>
+    </div>
+  </figure>
+</section>
+</main>
+<footer id="footer"><div class="shell"><div><img src="assets/mark.svg" width="32" height="33" alt=""><span>Muning</span></div><p>王裕 · 团队作品<br>UI 与视觉系统设计 / 2026.05</p><a href="#top">返回封面 ↑</a></div></footer>
+
+</body></html>
