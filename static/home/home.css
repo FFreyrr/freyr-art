@@ -89,9 +89,9 @@ body { font-family: var(--home-sans); }
   width: min(100%, 66rem);
   margin: 3lh auto 0;
 }
-.workflow-pair .project-art { aspect-ratio: 1; overflow: hidden; }
+.workflow-pair .project-art { aspect-ratio: 3 / 2; overflow: hidden; }
 .workflow-pair .project-art img { height: 100%; object-fit: cover; }
-.workflow-pair .comfyui img { object-position: center 54%; }
+.workflow-pair .comfyui img { object-position: center 55%; }
 .workflow-pair .echo img { object-position: right center; }
 .workflow-pair figcaption { margin-top: 1lh; min-height: 3lh; }
 .new-god { width: min(100%, 67.49rem); margin-inline: auto; padding-bottom: 3lh; }
@@ -101,6 +101,7 @@ body { font-family: var(--home-sans); }
 .local-symbiosis { grid-area: 1 / 4; padding-bottom: 1lh; }
 .inlightcc { grid-area: 1 / 2; }
 .dreame-ring { width: min(100%, 69.44rem); margin: 2lh auto 0; padding-bottom: 5lh; }
+#workflow-pair, #new-god { scroll-margin-top: 5rem; }
 .projects footer { color: rgb(255 255 255 / 85%); }
 
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
