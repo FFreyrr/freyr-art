@@ -1,4 +1,16 @@
 html, body { background: #3408a8; }
+html {
+  --home-serif: Newsreader, Georgia, serif;
+  --home-sans: Inter, "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+body { font-family: var(--home-sans); }
+.home-fonts-pending :is(.desktop-header, .mobile-header, .cover-title, .information, .project figcaption) {
+  visibility: hidden;
+}
+.home-fonts-fallback {
+  --home-serif: "Times New Roman", Georgia, serif;
+  --home-sans: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+}
 .cover {
   min-height: 100vh;
   min-height: 100svh;
@@ -10,7 +22,7 @@ html, body { background: #3408a8; }
 .cover-title {
   margin: 0;
   width: 50%;
-  font: italic 400 12.05rem/1 Newsreader, Georgia, serif;
+  font: italic 400 12.05rem/1 var(--home-serif);
   letter-spacing: -.03em;
   text-align: center;
   cursor: default;
@@ -32,7 +44,7 @@ html, body { background: #3408a8; }
 .information > :nth-child(2) { grid-column: 3; }
 .information h2 {
   margin: 0;
-  font: 400 2.3rem/1.15 Newsreader, Georgia, serif;
+  font: 400 2.3rem/1.15 var(--home-serif);
 }
 .projects {
   position: relative;
@@ -69,19 +81,19 @@ html, body { background: #3408a8; }
 .research-pair { margin-top: 3lh; grid-template-columns: 11.4054% 31.3% 2.0964% 44.27% 1fr; }
 .thermal-interface { grid-column: 2; }
 .the-bottle { grid-column: 4; }
-.pompeii-projects {
-  width: min(100%, 77.096rem);
-  margin: 4lh auto 0;
-  padding-bottom: 4lh;
-}
+.lost-pompeii { width: min(100%, 77.096rem); margin: 4lh auto 0; }
 .workflow-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
-  width: 84%;
+  width: min(100%, 66rem);
   margin: 3lh auto 0;
 }
-.workflow-pair figcaption { margin-top: 1lh; }
+.workflow-pair .project-art { aspect-ratio: 1; overflow: hidden; }
+.workflow-pair .project-art img { height: 100%; object-fit: cover; }
+.workflow-pair .comfyui img { object-position: center 54%; }
+.workflow-pair .echo img { object-position: right center; }
+.workflow-pair figcaption { margin-top: 1lh; min-height: 3lh; }
 .new-god { width: min(100%, 67.49rem); margin-inline: auto; padding-bottom: 3lh; }
 .hoo-bookstore { width: 59.3%; margin: 1lh 0 0 20.6382%; }
 .scu-museum { width: 61.1%; margin: 2lh 0 0 19.4933%; }

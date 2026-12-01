@@ -1,14 +1,4 @@
 const title = document.querySelector(".cover-title");
-for (const word of title.querySelectorAll(".word")) {
-  const letters = Array.from(word.textContent, character => {
-    const span = document.createElement("span");
-    span.className = "letter";
-    span.textContent = character;
-    return span;
-  });
-  word.replaceChildren(...letters);
-}
-
 const letters = Array.from(title.querySelectorAll(".letter"));
 const reducedTitleMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let centers = [];
