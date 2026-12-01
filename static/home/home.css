@@ -2,7 +2,8 @@ html, body { background: #3408a8; }
 html {
   --gallery-gutter: clamp(116px, 10vw, 180px);
   --nav-font: clamp(12px, .95rem, 16px);
-  --pair-gutter: max(96px, calc(var(--inset) + 8.2 * var(--nav-font)));
+  --solo-gutter: max(96px, calc(var(--inset) + 8.2 * var(--nav-font)));
+  --pair-gutter: calc(8px + 7 * var(--nav-font));
   --pair-gap: clamp(16px, 2.5vw, 36px);
   --row-gap: clamp(48px, 6vw, 88px);
   --home-serif: Newsreader, Georgia, serif;
@@ -73,7 +74,7 @@ body { font-family: var(--home-sans); }
   position: fixed;
   z-index: 1;
   top: 38vh;
-  left: var(--inset);
+  left: 6px;
   display: flex;
   flex-direction: column;
   width: max-content;
@@ -82,29 +83,34 @@ body { font-family: var(--home-sans); }
   font-size: var(--nav-font);
   white-space: nowrap;
 }
-.project-nav a { padding: .52em .65em; border-inline-start: 1px solid transparent; }
+.project-nav a { padding: .52em .3em; border-inline-start: 1px solid transparent; }
 .project-nav a[aria-current] { color: white; border-color: currentColor; }
 .project-nav a:hover { color: white; }
 .project-list {
-  width: min(1340px, calc(100% - 2 * var(--pair-gutter)));
-  margin-inline: auto;
+  justify-items: center;
   padding-block: var(--inset) var(--row-gap);
   display: grid;
   gap: var(--row-gap);
   text-align: center;
 }
 .project-list > :not(.project-pair) {
-  /* A paired cover is at least 54% as wide as a solo cover. */
-  width: min(1180px, calc((100% - var(--pair-gap)) / 1.08));
-  justify-self: center;
+  width: min(1180px, calc((100% - 2 * var(--solo-gutter) - var(--pair-gap)) / 1.08));
 }
 .project-pair {
+  width: min(1500px, calc(100% - 2 * var(--pair-gutter)));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--pair-gap);
   align-items: start;
 }
 .project { display: block; min-width: 0; }
+.project:focus { outline: none; }
+.project:focus-visible figcaption::first-line {
+  color: white;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.project-pair .project-art img { transform: none; }
 .project figure { margin: 0; }
 .project-art { aspect-ratio: 16 / 9; overflow: hidden; }
 .project-pair .project-art { aspect-ratio: 3 / 2; }
@@ -126,7 +132,8 @@ body { font-family: var(--home-sans); }
 @media (max-width: 760px), (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
   html {
     --gallery-gutter: clamp(12px, 3vw, 24px);
-    --pair-gutter: clamp(6px, 1.6vw, 16px);
+    --solo-gutter: clamp(6px, 1.6vw, 16px);
+    --pair-gutter: clamp(3px, .8vw, 8px);
   }
   .project-nav {
     position: sticky;
