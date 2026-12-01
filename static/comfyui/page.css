@@ -2,6 +2,9 @@
 .comfy-gallery .boards { margin: 0; }
 .comfy-gallery .artwork { margin: 0 auto 3lh; }
 .comfy-gallery .artwork img { transform: none; }
+@media (min-width: 761px) and (min-height: 501px) and (min-aspect-ratio: 4/5) {
+  .workflow-map { width: min(84%, 1200px); }
+}
 .comfy-pages { display: none; }
 .pickup { width: min(36vw, 560px); }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
