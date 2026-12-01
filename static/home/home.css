@@ -1,10 +1,11 @@
 html, body { background: #3408a8; }
 html {
+  --project-rail-width: clamp(7.8rem, 9.5vw, 10.5rem);
   --home-serif: Newsreader, Georgia, serif;
   --home-sans: Inter, "Microsoft YaHei", "PingFang SC", sans-serif;
 }
 body { font-family: var(--home-sans); }
-.home-fonts-pending :is(.desktop-header, .mobile-header, .cover-title, .information, .project figcaption) {
+.home-fonts-pending :is(.desktop-header, .mobile-header, .cover-title, .information, .project-nav, .project figcaption) {
   visibility: hidden;
 }
 .home-fonts-fallback {
@@ -37,6 +38,7 @@ body { font-family: var(--home-sans); }
 
 .information {
   padding: calc(var(--inset) + 6px + 2rem) var(--inset) var(--inset);
+  padding-inline-start: calc(var(--project-rail-width) + var(--inset));
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
@@ -63,6 +65,24 @@ body { font-family: var(--home-sans); }
   pointer-events: none;
   background: linear-gradient(#5c30d0 8.6667%, #000 39.6667%);
 }
+.project-layout { padding-inline-start: var(--project-rail-width); }
+.project-nav {
+  position: fixed;
+  z-index: 1;
+  top: 38vh;
+  left: var(--inset);
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--project-rail-width) - var(--inset));
+  gap: .28rem;
+  color: rgb(255 255 255 / 68%);
+  font-size: max(12px, .95rem);
+  white-space: nowrap;
+}
+.project-nav a { padding: .52em .65em; border-inline-start: 1px solid transparent; }
+.project-nav a[aria-current] { color: white; border-color: currentColor; }
+.project-nav a:hover { color: white; }
+.project-list [hidden] { display: none; }
 .project-list { width: 95%; margin-inline: auto; padding: var(--inset); text-align: center; }
 .project, .project-art img { display: block; }
 .project { min-width: 0; }
@@ -89,6 +109,7 @@ body { font-family: var(--home-sans); }
   width: min(100%, 66rem);
   margin: 3lh auto 0;
 }
+.workflow-pair:has(> .project[hidden]) { grid-template-columns: minmax(0, 1fr); width: min(100%, 33rem); }
 .workflow-pair .project-art { aspect-ratio: 3 / 2; overflow: hidden; }
 .workflow-pair .project-art img { height: 100%; object-fit: cover; }
 .workflow-pair .comfyui img { object-position: center 55%; }
@@ -108,6 +129,24 @@ body { font-family: var(--home-sans); }
   .cover-title, .project-list { width: 100%; }
   .information { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: calc(var(--inset) + 6px + 1.5rem); }
   .information > :nth-child(2) { grid-column: 1; }
+  .project-layout { padding-inline-start: 0; }
+  .project-nav {
+    position: sticky;
+    inset: 0 auto auto;
+    z-index: 2;
+    width: auto;
+    flex-flow: row wrap;
+    gap: 0 .9rem;
+    padding-inline: var(--inset);
+    background: rgb(0 0 0 / 72%);
+    backdrop-filter: blur(9px);
+  }
+  .project-nav a {
+    padding: .8em 0;
+    border-inline-start: 0;
+    border-bottom: 1px solid transparent;
+  }
+  #workflow-pair, #new-god { scroll-margin-top: max(5rem, 68px); }
   .film-pair { gap: var(--inset); }
   .research-pair { grid-template-columns: 1fr; gap: 1.5rem; }
   .thermal-interface, .the-bottle { grid-column: 1; }

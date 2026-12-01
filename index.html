@@ -28,9 +28,10 @@
     }
   </script>
   <link rel="stylesheet" href="static/portfolio.css">
-  <link rel="stylesheet" href="static/home/home.css?v=5244e16be664">
+  <link rel="stylesheet" href="static/home/home.css?v=4540b656d294">
   <script defer src="static/portfolio.js"></script>
   <script defer src="static/home/title.js?v=397600ca4d7d"></script>
+  <script defer src="static/home/projects.js?v=9f2412ee97d8"></script>
 </head>
 <body id="top">
   <header class="desktop-header">
@@ -72,99 +73,108 @@
       </div>
     </section>
     <section class="projects" id="featured-projects" aria-label="Featured Projects">
-      <div class="project-list">
-        <a class="project last-look" href="https://freyrart.cargo.site/p1">
-          <figure>
-            <div class="project-art"><img src="static/home/last-look.webp" srcset="static/home/last-look-640.webp 640w, static/home/last-look.webp 1600w" sizes="auto, 95vw" width="8000" height="4500" alt="" loading="lazy" decoding="async"></div>
-            <figcaption><i>The Last Look</i><br>Visionpro独立空间动画 上海展出<br>2025.1 – 2025.3</figcaption>
-          </figure>
-        </a>
-        <div class="workflow-pair" id="workflow-pair">
-          <a class="project comfyui" href="https://freyrart.cargo.site/comfyui">
+      <div class="project-layout">
+        <nav class="project-nav" aria-label="作品分类">
+          <a href="#featured-projects" data-category="" aria-current="true">全部作品</a>
+          <a href="?category=animation#featured-projects" data-category="animation">动画</a>
+          <a href="?category=aigc#featured-projects" data-category="aigc">AIGC相关</a>
+          <a href="?category=ui-brand#featured-projects" data-category="ui-brand">UI和品牌</a>
+          <a href="?category=other-works#featured-projects" data-category="other-works">Other Works</a>
+        </nav>
+        <div class="project-list">
+          <a class="project last-look" data-categories="animation" href="https://freyrart.cargo.site/p1">
             <figure>
-              <div class="project-art"><img src="static/home/comfyui.webp" srcset="static/home/comfyui-640.webp 640w, static/home/comfyui.webp 880w" sizes="auto, 95vw" width="880" height="1200" alt="" loading="lazy" decoding="async"></div>
-              <figcaption>COMFYUI 厚涂风格+视频工作流设计<br>2026.10 – 2026.11</figcaption>
+              <div class="project-art"><img src="static/home/last-look.webp" srcset="static/home/last-look-640.webp 640w, static/home/last-look.webp 1600w" sizes="auto, 95vw" width="8000" height="4500" alt="" loading="lazy" decoding="async"></div>
+              <figcaption><i>The Last Look</i><br>Visionpro独立空间动画 上海展出<br>2025.1 – 2025.3</figcaption>
             </figure>
           </a>
-          <a class="project echo" href="echo/">
+          <div class="workflow-pair" id="workflow-pair">
+            <a class="project comfyui" data-categories="aigc" href="https://freyrart.cargo.site/comfyui">
+              <figure>
+                <div class="project-art"><img src="static/home/comfyui.webp" srcset="static/home/comfyui-640.webp 640w, static/home/comfyui.webp 880w" sizes="auto, 95vw" width="880" height="1200" alt="" loading="lazy" decoding="async"></div>
+                <figcaption>COMFYUI 厚涂风格+视频工作流设计<br>2026.10 – 2026.11</figcaption>
+              </figure>
+            </a>
+            <a class="project echo" data-categories="aigc other-works" href="echo/">
+              <figure>
+                <div class="project-art"><img src="static/home/echo.webp" srcset="static/home/echo-640.webp 640w, static/home/echo.webp 1000w, static/echo/product.webp 1491w" sizes="auto, 45vw" width="1491" height="1055" alt="" loading="lazy" decoding="async"></div>
+                <figcaption>ECHO便携音箱<br>产品设计、3D视觉与广告分镜<br>2026.11</figcaption>
+              </figure>
+            </a>
+          </div>
+          <div class="research-pair">
+            <a class="project thermal-interface" data-categories="animation" href="https://freyrart.cargo.site/热力学导体">
+              <figure>
+                <div class="project-art"><img src="static/home/thermal-interface.webp" srcset="static/home/thermal-interface-640.webp 640w, static/home/thermal-interface.webp 1600w" sizes="auto, 95vw" width="1617" height="1617" alt="" loading="lazy" decoding="async"></div>
+                <figcaption><i>热力学导体界面</i><br>With 清华大学材料学教授Sunbo， 科研动画<br>2025.3 – 2025.6</figcaption>
+              </figure>
+            </a>
+            <a class="project the-bottle" data-categories="animation" href="https://freyrart.cargo.site/the-bottle">
+              <figure>
+                <div class="project-art"><img src="static/home/the-bottle.webp" srcset="static/home/the-bottle-640.webp 640w, static/home/the-bottle.webp 1600w" sizes="auto, 95vw" width="3508" height="2480" alt="" loading="lazy" decoding="async"></div>
+                <figcaption>The Bottle青少年心理疾病成因<br>视觉语言表达探索，动画<br>2021.6 – 2021.8</figcaption>
+              </figure>
+            </a>
+          </div>
+          <a class="project lost-pompeii" data-categories="animation aigc" href="lost-pompeii/">
             <figure>
-              <div class="project-art"><img src="static/home/echo.webp" srcset="static/home/echo-640.webp 640w, static/home/echo.webp 1000w, static/echo/product.webp 1491w" sizes="auto, 45vw" width="1491" height="1055" alt="" loading="lazy" decoding="async"></div>
-              <figcaption>ECHO便携音箱<br>产品设计、3D视觉与广告分镜<br>2026.11</figcaption>
+              <div class="project-art"><img src="static/home/lost-pompeii.webp" srcset="static/home/lost-pompeii-640.webp 640w, static/home/lost-pompeii.webp 1600w" sizes="auto, 95vw" width="2526" height="1422" alt="" loading="lazy" decoding="async"></div>
+              <figcaption>失落庞贝 Lost Pompeii<br>AI全流程3D场景动画设计<br>2026.10 – 2026.11</figcaption>
+            </figure>
+          </a>
+          <a class="project dreame-ring" data-categories="other-works" href="https://freyrart.cargo.site/dreame戒指">
+            <figure>
+              <div class="project-art"><img src="static/home/dreame-ring.webp" srcset="static/home/dreame-ring-640.webp 640w, static/home/dreame-ring.webp 1600w" sizes="auto, 95vw" width="4800" height="3000" alt="" loading="lazy" decoding="async"></div>
+              <figcaption><i>追觅DeameRing</i><br>智能戒指产品渲染设计<br>2025.10 – 2025.12</figcaption>
+            </figure>
+          </a>
+          <a class="project hoo-bookstore" data-categories="ui-brand" href="https://freyrart.cargo.site/呼吸书店">
+            <figure>
+              <div class="project-art"><img src="static/home/hoo-bookstore.webp" srcset="static/home/hoo-bookstore-640.webp 640w, static/home/hoo-bookstore.webp 1600w" sizes="auto, 95vw" width="3840" height="2160" alt="" loading="lazy" decoding="async"></div>
+              <figcaption>Hoo书店<br>品牌设计<br>2024.3 – 2024.6</figcaption>
+            </figure>
+          </a>
+          <a class="project scu-museum" data-categories="ui-brand" href="https://freyrart.cargo.site/川大博物馆">
+            <figure>
+              <div class="project-art"><img src="static/home/scu-museum.webp" srcset="static/home/scu-museum-640.webp 640w, static/home/scu-museum.webp 1600w" sizes="auto, 95vw" width="4000" height="2500" alt="" loading="lazy" decoding="async"></div>
+              <figcaption>四川大学博物馆<br>可适应品牌系统全案设计<br>2023.1 – 2023.5</figcaption>
+            </figure>
+          </a>
+          <div class="identity-pair">
+            <a class="project local-symbiosis" data-categories="ui-brand" href="https://freyrart.cargo.site/在地共生">
+              <figure>
+                <div class="project-art"><img src="static/home/local-symbiosis.webp" srcset="static/home/local-symbiosis-640.webp 640w, static/home/local-symbiosis.webp 1600w" sizes="auto, 95vw" width="3600" height="2025" alt="" loading="lazy" decoding="async"></div>
+                <figcaption>四川大学x小凉山非遗荟<br>在地共生 展览主视觉设计<br>2023.1 – 2023.5</figcaption>
+              </figure>
+            </a>
+            <a class="project inlightcc" data-categories="ui-brand" href="https://freyrart.cargo.site/深策云控">
+              <figure>
+                <div class="project-art"><img src="static/home/inlightcc.webp" srcset="static/home/inlightcc-640.webp 640w, static/home/inlightcc.webp 1600w" sizes="auto, 95vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+                <figcaption>深策云控AI-InlightCC<br>品牌系统全案设计<br>2023.1 – 2023.5</figcaption>
+              </figure>
+            </a>
+          </div>
+          <div class="film-pair">
+            <a class="project endgame" data-categories="animation" href="https://freyrart.cargo.site/p2残局-1">
+              <figure>
+                <div class="project-art"><img src="static/home/endgame.webp" srcset="static/home/endgame-640.webp 640w, static/home/endgame.webp 1600w" sizes="auto, 95vw" width="2172" height="1221" alt="" loading="lazy" decoding="async"></div>
+                <figcaption>残局Endgame<br>Visionpro混合现实动画<br>2025.12– 2026.3</figcaption>
+              </figure>
+            </a>
+            <a class="project star-trail" data-categories="animation" href="https://freyrart.cargo.site/p3星迹">
+              <figure>
+                <div class="project-art"><img src="static/home/star-trail.webp" srcset="static/home/star-trail-640.webp 640w, static/home/star-trail.webp 1600w" sizes="auto, 95vw" width="2337" height="1314" alt="" loading="lazy" decoding="async"></div>
+                <figcaption>星迹Star Trail<br>Visionpro空间动画<br>2025.12 – 2026.3</figcaption>
+              </figure>
+            </a>
+          </div>
+          <a class="project new-god" data-categories="other-works" id="new-god" href="https://freyrart.cargo.site/造神">
+            <figure>
+              <div class="project-art"><img src="static/home/new-god.webp" srcset="static/home/new-god-640.webp 640w, static/home/new-god.webp 1600w" sizes="auto, 95vw" width="3508" height="2339" alt="" loading="lazy" decoding="async"></div>
+              <figcaption>造神试验记录 How do we create a new god<br>装置实验艺术<br>2023.2 – 2023.6</figcaption>
             </figure>
           </a>
         </div>
-        <div class="research-pair">
-          <a class="project thermal-interface" href="https://freyrart.cargo.site/热力学导体">
-            <figure>
-              <div class="project-art"><img src="static/home/thermal-interface.webp" srcset="static/home/thermal-interface-640.webp 640w, static/home/thermal-interface.webp 1600w" sizes="auto, 95vw" width="1617" height="1617" alt="" loading="lazy" decoding="async"></div>
-              <figcaption><i>热力学导体界面</i><br>With 清华大学材料学教授Sunbo， 科研动画<br>2025.3 – 2025.6</figcaption>
-            </figure>
-          </a>
-          <a class="project the-bottle" href="https://freyrart.cargo.site/the-bottle">
-            <figure>
-              <div class="project-art"><img src="static/home/the-bottle.webp" srcset="static/home/the-bottle-640.webp 640w, static/home/the-bottle.webp 1600w" sizes="auto, 95vw" width="3508" height="2480" alt="" loading="lazy" decoding="async"></div>
-              <figcaption>The Bottle青少年心理疾病成因<br>视觉语言表达探索，动画<br>2021.6 – 2021.8</figcaption>
-            </figure>
-          </a>
-        </div>
-        <a class="project lost-pompeii" href="lost-pompeii/">
-          <figure>
-            <div class="project-art"><img src="static/home/lost-pompeii.webp" srcset="static/home/lost-pompeii-640.webp 640w, static/home/lost-pompeii.webp 1600w" sizes="auto, 95vw" width="2526" height="1422" alt="" loading="lazy" decoding="async"></div>
-            <figcaption>失落庞贝 Lost Pompeii<br>AI全流程3D场景动画设计<br>2026.10 – 2026.11</figcaption>
-          </figure>
-        </a>
-        <a class="project dreame-ring" href="https://freyrart.cargo.site/dreame戒指">
-          <figure>
-            <div class="project-art"><img src="static/home/dreame-ring.webp" srcset="static/home/dreame-ring-640.webp 640w, static/home/dreame-ring.webp 1600w" sizes="auto, 95vw" width="4800" height="3000" alt="" loading="lazy" decoding="async"></div>
-            <figcaption><i>追觅DeameRing</i><br>智能戒指产品渲染设计<br>2025.10 – 2025.12</figcaption>
-          </figure>
-        </a>
-        <a class="project hoo-bookstore" href="https://freyrart.cargo.site/呼吸书店">
-          <figure>
-            <div class="project-art"><img src="static/home/hoo-bookstore.webp" srcset="static/home/hoo-bookstore-640.webp 640w, static/home/hoo-bookstore.webp 1600w" sizes="auto, 95vw" width="3840" height="2160" alt="" loading="lazy" decoding="async"></div>
-            <figcaption>Hoo书店<br>品牌设计<br>2024.3 – 2024.6</figcaption>
-          </figure>
-        </a>
-        <a class="project scu-museum" href="https://freyrart.cargo.site/川大博物馆">
-          <figure>
-            <div class="project-art"><img src="static/home/scu-museum.webp" srcset="static/home/scu-museum-640.webp 640w, static/home/scu-museum.webp 1600w" sizes="auto, 95vw" width="4000" height="2500" alt="" loading="lazy" decoding="async"></div>
-            <figcaption>四川大学博物馆<br>可适应品牌系统全案设计<br>2023.1 – 2023.5</figcaption>
-          </figure>
-        </a>
-        <div class="identity-pair">
-          <a class="project local-symbiosis" href="https://freyrart.cargo.site/在地共生">
-            <figure>
-              <div class="project-art"><img src="static/home/local-symbiosis.webp" srcset="static/home/local-symbiosis-640.webp 640w, static/home/local-symbiosis.webp 1600w" sizes="auto, 95vw" width="3600" height="2025" alt="" loading="lazy" decoding="async"></div>
-              <figcaption>四川大学x小凉山非遗荟<br>在地共生 展览主视觉设计<br>2023.1 – 2023.5</figcaption>
-            </figure>
-          </a>
-          <a class="project inlightcc" href="https://freyrart.cargo.site/深策云控">
-            <figure>
-              <div class="project-art"><img src="static/home/inlightcc.webp" srcset="static/home/inlightcc-640.webp 640w, static/home/inlightcc.webp 1600w" sizes="auto, 95vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
-              <figcaption>深策云控AI-InlightCC<br>品牌系统全案设计<br>2023.1 – 2023.5</figcaption>
-            </figure>
-          </a>
-        </div>
-        <div class="film-pair">
-          <a class="project endgame" href="https://freyrart.cargo.site/p2残局-1">
-            <figure>
-              <div class="project-art"><img src="static/home/endgame.webp" srcset="static/home/endgame-640.webp 640w, static/home/endgame.webp 1600w" sizes="auto, 95vw" width="2172" height="1221" alt="" loading="lazy" decoding="async"></div>
-              <figcaption>残局Endgame<br>Visionpro混合现实动画<br>2025.12– 2026.3</figcaption>
-            </figure>
-          </a>
-          <a class="project star-trail" href="https://freyrart.cargo.site/p3星迹">
-            <figure>
-              <div class="project-art"><img src="static/home/star-trail.webp" srcset="static/home/star-trail-640.webp 640w, static/home/star-trail.webp 1600w" sizes="auto, 95vw" width="2337" height="1314" alt="" loading="lazy" decoding="async"></div>
-              <figcaption>星迹Star Trail<br>Visionpro空间动画<br>2025.12 – 2026.3</figcaption>
-            </figure>
-          </a>
-        </div>
-        <a class="project new-god" id="new-god" href="https://freyrart.cargo.site/造神">
-          <figure>
-            <div class="project-art"><img src="static/home/new-god.webp" srcset="static/home/new-god-640.webp 640w, static/home/new-god.webp 1600w" sizes="auto, 95vw" width="3508" height="2339" alt="" loading="lazy" decoding="async"></div>
-            <figcaption>造神试验记录 How do we create a new god<br>装置实验艺术<br>2023.2 – 2023.6</figcaption>
-          </figure>
-        </a>
       </div>
       <footer>
         <a href="#top">Back to top ↑</a><br>
