@@ -34,7 +34,7 @@ function showSlide(direction) {
     const thumbnail = slide.querySelector("img");
     stage.style.setProperty("--ratio", thumbnail.width / thumbnail.height);
     viewerImage.alt = thumbnail.alt;
-    viewerImage.src = slide.href;
+    viewerImage.src = slide.dataset.preview || slide.href;
   }
   if (direction && !reducedMotion.matches) {
     media.animate([
