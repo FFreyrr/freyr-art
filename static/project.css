@@ -76,3 +76,11 @@ body:has(.viewer[open]) { overflow: hidden; }
 .previous::before, .next::before { width: 11px; height: 11px; border-right: 1.5px solid; border-top: 1.5px solid; }
 .previous::before { transform: translate(-32%, -50%) rotate(-135deg); }
 .next::before { transform: translate(-68%, -50%) rotate(45deg); }
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5), (max-height: 500px) and (pointer: coarse) {
+  .viewer[open].is-zoomed .viewer-stage {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: safe center;
+  }
+}

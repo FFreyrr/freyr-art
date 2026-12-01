@@ -10,12 +10,20 @@ let current = 0;
 let touchStart;
 let lastSwipe = -Infinity;
 
+const mobileGallery = matchMedia("(max-width: 760px), (max-aspect-ratio: 4/5), (max-height: 500px) and (pointer: coarse)");
+function centerMobileZoom() {
+  if (!mobileGallery.matches || !viewer.classList.contains("is-zoomed")) return;
+  stage.scrollTo((stage.scrollWidth - stage.clientWidth) / 2, (stage.scrollHeight - stage.clientHeight) / 2);
+}
+viewerImage.addEventListener("load", centerMobileZoom);
+
 function setZoom(enabled) {
   if (!zoomButton) return;
   viewer.classList.toggle("is-zoomed", enabled);
   zoomButton.setAttribute("aria-pressed", String(enabled));
   zoomButton.textContent = enabled ? "还原" : "放大";
-  stage.scrollTo(0, 0);
+  if (enabled && mobileGallery.matches) centerMobileZoom();
+  else stage.scrollTo(0, 0);
 }
 
 function showSlide(direction) {

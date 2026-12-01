@@ -886,9 +886,9 @@ dialog{padding:0;color:var(--ink);border:0;border-radius:var(--card-radius);max-
 }
 @media (max-width:740px) {
   .journey { grid-template-columns: minmax(0,1fr); row-gap: 20px; }
-  .journey-figure { width: var(--case-screen); }
+  .journey-figure { width: var(--case-screen); justify-self: center; }
   .journey-inset {
-    justify-self: end; align-content: start; margin: 0 18px 0 0;
+    justify-self: center; align-content: start; margin: 0;
     min-height: calc(var(--case-screen) * 418 / 585 + 32px);
   }
 }

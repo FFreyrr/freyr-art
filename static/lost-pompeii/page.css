@@ -27,7 +27,12 @@
 .board:nth-child(5) { --height: 68.2rem; --board-gap: 1lh; }
 
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
-  .scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; aspect-ratio: auto; }
+  .scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--scene-gap); --scene-gap: 1.5rem; aspect-ratio: auto; }
   .scene { position: static; width: 100%; }
+  .scene:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--scene-gap)) / 2);
+  }
   .board { width: 100%; }
 }
