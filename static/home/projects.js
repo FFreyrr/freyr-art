@@ -25,7 +25,7 @@ const legacyAnchors = new Map([
   ["animation", "animation"],
   ["aigc", "workflow-pair"],
   ["ui-brand", "ui-brand"],
-  ["other-works", "new-god"]
+  ["other-works", "other-works"]
 ]);
 const url = new URL(location.href);
 const legacyAnchor = legacyAnchors.get(url.searchParams.get("category"));
