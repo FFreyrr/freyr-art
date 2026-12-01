@@ -28,21 +28,22 @@
     }
   </script>
   <link rel="stylesheet" href="static/portfolio.css">
-  <link rel="stylesheet" href="static/home/home.css?v=7119b3c5334c">
+  <link rel="stylesheet" href="static/home/home.css?v=79f5484a7d24">
   <script defer src="static/portfolio.js"></script>
   <script defer src="static/home/title.js?v=397600ca4d7d"></script>
   <script defer src="static/home/projects.js?v=4d56fec57cc2"></script>
+  <script defer src="static/home/contact.js?v=77a7e60d30a3"></script>
 </head>
 <body id="top">
   <header class="desktop-header">
     <div><a href="#top">WangYu/F</a>reyr’s Art Portfolio<br>作品均已版权登记，尊重创作 :)</div>
     <div>Last Update:04/08, 2026<br>Welcome!</div>
-    <div>Contact：<br>E-mail: freyrwang3@gmail.com</div>
+    <div><a href="#contact">Contact</a>：<br>E-mail: freyrwang3@gmail.com</div>
     <div><br><a href="https://www.instagram.com/cargoworld/" rel="noopener" target="_blank">小红书：Freyr空耳鱼</a></div>
     <time aria-label="当地时间" class="clock"></time>
   </header>
   <header class="mobile-header">
-    <div>Contact:<br>freyrwang3@gmail.com</div>
+    <div><a href="#contact">Contact</a>:<br>freyrwang3@gmail.com</div>
     <div>Welcome!<br>作品均已版权登记，尊重创作 :)</div>
   </header>
 
@@ -190,9 +191,23 @@
           </div>
         </div>
       </div>
-      <footer>
-        <a href="#top">Back to top ↑</a><br>
-        <span>Malesuada quam felis in felis. Fusce id vehicula ipsum. Duis lacinia porttitor justo, ac interdum leo sollicitudin quis.<br>Curabitur Vitæ Odio. Pretium volutpat.</span>
+      <footer class="contact-footer" id="contact">
+        <form class="contact-form" action="https://formsubmit.co/freyrwang3@gmail.com" method="post" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" lang="en">Contact me</h2>
+          <input type="hidden" name="_subject" value="FreyrArt · 作品集留言">
+          <input name="_honey" type="text" tabindex="-1" autocomplete="off" hidden>
+          <div class="contact-fields">
+            <label>姓名<input name="姓名" autocomplete="name" required maxlength="100"></label>
+            <label>联系方式<input name="联系方式" placeholder="邮箱、微信或电话" required maxlength="200"></label>
+            <label class="contact-message">留言内容<textarea name="留言" rows="5" required maxlength="5000"></textarea></label>
+          </div>
+          <div class="contact-actions">
+            <button type="submit">发送留言 <span aria-hidden="true">↗</span></button>
+            <a href="mailto:freyrwang3@gmail.com">freyrwang3@gmail.com</a>
+          </div>
+          <p class="contact-status" role="status" aria-live="polite"></p>
+        </form>
+        <a class="back-top" href="#top">Back to top ↑</a>
       </footer>
     </section>
   </main>

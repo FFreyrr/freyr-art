@@ -122,7 +122,63 @@ body { font-family: var(--home-sans); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
-.projects footer { color: rgb(255 255 255 / 85%); }
+.projects .contact-footer {
+  min-height: auto;
+  padding: clamp(32px, 6vw, 88px) var(--pair-gutter) 32px;
+  background: #0c0b10;
+  color: #f5f2ff;
+  scroll-margin-top: 64px;
+}
+.contact-form {
+  width: min(100%, 740px);
+  margin: 0 auto 32px;
+  padding: clamp(20px, 4vw, 52px);
+  border: 1px solid #625a71;
+  border-radius: 8px;
+  background: #151219;
+  text-align: left;
+}
+.contact-form h2 {
+  margin: 0 0 clamp(24px, 3vw, 36px);
+  font: italic 400 clamp(44px, 6vw, 84px)/1 var(--home-serif);
+  letter-spacing: -.04em;
+}
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.contact-fields label { display: grid; gap: 8px; font: 500 14px/1.5 var(--home-sans); }
+.contact-fields input, .contact-fields textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #68616e;
+  border-radius: 4px;
+  background: #201d25;
+  color: white;
+  font: 400 16px/1.5 var(--home-sans);
+}
+.contact-fields input::placeholder { color: #b6afbe; }
+.contact-fields :is(input, textarea):focus { outline: 2px solid #bcabff; outline-offset: 2px; }
+.contact-fields textarea { resize: vertical; min-height: 112px; }
+.contact-message { grid-column: 1 / -1; }
+.contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 24px; }
+.contact-actions button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: #d8ceff;
+  color: #1b1134;
+  font: 600 15px/1.4 var(--home-sans);
+  cursor: pointer;
+}
+.contact-actions button span { color: inherit; margin-left: 12px; }
+.contact-actions button:hover { background: #efeaff; }
+.contact-actions button:disabled { opacity: .7; cursor: wait; }
+.contact-actions a, .back-top { font: 400 14px/1.5 var(--home-sans); color: #d3cddc; }
+.contact-actions a:hover, .back-top:hover { text-decoration: underline; }
+.contact-status { margin: 14px 0 0; font: 400 14px/1.5 var(--home-sans); }
+.contact-status:empty { margin: 0; }
+@media (max-width: 600px) {
+  .projects .contact-footer { padding-inline: 14px; }
+  .contact-fields { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
   .cover-title { width: 100%; }
@@ -153,3 +209,5 @@ body { font-family: var(--home-sans); }
   }
   .project-list > [id] { scroll-margin-top: max(5rem, 68px); }
 }
+
+.mobile-header a { pointer-events: auto; }
