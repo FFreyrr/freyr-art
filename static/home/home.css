@@ -86,24 +86,25 @@ body { font-family: var(--home-sans); }
 }
 .project-nav a {
   position: relative;
-  isolation: isolate;
+  z-index: 1;
   padding: .52em .45em;
 }
-.project-nav a::before {
-  content: "";
+.project-nav-indicator {
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  top: 0;
+  left: 0;
   pointer-events: none;
-  opacity: 0;
+  opacity: .85;
   background: radial-gradient(circle, #bea5ff 1px, transparent 1.3px) left center / 3px 3px;
   mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 52%) 45%, transparent 100%);
 }
 .project-nav a[aria-current="location"] { color: white; }
-.project-nav a[aria-current="location"]::before { opacity: .85; }
 @media (prefers-reduced-motion: no-preference) {
   .project-nav { transition: opacity 180ms ease-out, visibility 180ms; }
-  .project-nav a::before { transition: opacity 150ms ease-out; }
+  .project-nav a { transition: color 160ms ease-out; }
+  .project-nav-indicator {
+    transition: transform 310ms cubic-bezier(.22,.75,.2,1), width 240ms ease-out, height 240ms ease-out;
+  }
 }
 .project-nav a:hover { color: white; }
 .project-list {
