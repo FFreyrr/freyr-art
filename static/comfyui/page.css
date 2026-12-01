@@ -1,0 +1,37 @@
+.comfy-gallery { margin: 4lh auto 0; }
+.comfy-gallery .boards { margin: 0; }
+.comfy-gallery .artwork { margin: 0 auto 3lh; }
+.comfy-gallery .artwork img { transform: none; }
+.comfy-pages { display: none; }
+.pickup { width: min(36vw, 560px); }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .comfy-spreads { display: none; }
+  .comfy-pages { display: block; }
+  .pickup { width: min(86%, 560px); }
+}
+.viewer, .viewer::backdrop { background: #111; }
+.viewer .viewer-zoom {
+  bottom: var(--button-inset, 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  height: auto;
+  width: auto;
+  min-height: 38px;
+  padding: .5em 1.35em;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 82%);
+  font: 500 max(14px, 1rem)/1.2 Inter, "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.viewer .viewer-zoom::before { content: none; }
+
+.viewer.is-zoomed .viewer-stage {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: auto;
+}
+.viewer.is-zoomed .viewer-image {
+  width: auto;
+  height: auto;
+  max-width: none;
+}
