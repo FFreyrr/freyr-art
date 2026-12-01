@@ -138,7 +138,7 @@ body { font-family: var(--home-sans); }
   pointer-events: none;
 }
 .contact-footer::before {
-  background: linear-gradient(to bottom, rgb(52 8 168 / 0), rgb(52 8 168 / 62%) 40%, #3408a8 76%, #5c30d0);
+  background: linear-gradient(to bottom, rgb(52 8 168 / 0), rgb(52 8 168 / 62%) 40%, #300b82 70%, #190c3b);
 }
 .contact-footer::after {
   /* The vertical tone shifts the contrast threshold, growing the printed dots toward the foot. */
@@ -175,7 +175,7 @@ body { font-family: var(--home-sans); }
 .contact-fields :is(input, textarea):focus { outline: 2px solid #bcabff; outline-offset: 2px; }
 .contact-fields textarea { resize: vertical; min-height: 112px; }
 .contact-message { grid-column: 1 / -1; }
-.contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 24px; }
+.contact-actions { margin-top: 24px; }
 .contact-actions button {
   padding: 12px 20px;
   border: 0;
@@ -188,8 +188,8 @@ body { font-family: var(--home-sans); }
 .contact-actions button span { color: inherit; margin-left: 12px; }
 .contact-actions button:hover { background: #efeaff; }
 .contact-actions button:disabled { opacity: .7; cursor: wait; }
-.contact-actions a, .back-top { font: 400 14px/1.5 var(--home-sans); color: #eee9ff; }
-.contact-actions a:hover, .back-top:hover { text-decoration: underline; }
+.back-top { font: 400 14px/1.5 var(--home-sans); color: #eee9ff; }
+.back-top:hover { text-decoration: underline; }
 .contact-status { margin: 14px 0 0; font: 400 14px/1.5 var(--home-sans); }
 .contact-status:empty { margin: 0; }
 @media (max-width: 600px) {

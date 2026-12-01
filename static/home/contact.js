@@ -42,7 +42,7 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     status.textContent = "留言已提交，谢谢联系！";
   } catch {
-    status.textContent = "暂时无法确认提交，留言已保留。你可以稍后重试，或直接发邮件。";
+    status.textContent = "暂时无法确认提交，留言已保留。请稍后重试。";
   } finally {
     clearTimeout(timeout);
     fields.forEach(field => { field.readOnly = false; });
