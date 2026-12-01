@@ -1,50 +1,43 @@
-const projects = document.querySelector("#featured-projects");
-const navigation = projects.querySelector(".project-nav");
-const categoryLinks = Array.from(navigation.querySelectorAll("[data-category]"));
-const categories = new Set(categoryLinks.map(link => link.dataset.category));
-const projectList = projects.querySelector(".project-list");
-const work = Array.from(projectList.querySelectorAll("[data-categories]"), card => ({
-  card,
-  categories: card.dataset.categories.split(" ")
+const anchors = Array.from(document.querySelectorAll(".project-nav a"), link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
 }));
-const groups = Array.from(projectList.children).filter(element => !element.matches(".project"));
+let frame = 0;
 
-function showCategory(category) {
-  for (const item of work) {
-    item.card.hidden = Boolean(category) && !item.categories.includes(category);
+function updateNavigation() {
+  frame = 0;
+  const readingLine = window.innerHeight * .24;
+  let current;
+  for (const item of anchors) {
+    if (item.section.getBoundingClientRect().top <= readingLine) current = item;
   }
-  for (const group of groups) {
-    group.hidden = !group.querySelector(".project:not([hidden])");
-  }
-  for (const link of categoryLinks) {
-    if (link.dataset.category === category) {
-      link.setAttribute("aria-current", "true");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+  for (const item of anchors) {
+    if (item === current) item.link.setAttribute("aria-current", "location");
+    else item.link.removeAttribute("aria-current");
   }
 }
 
-function restoreCategory() {
-  const requested = new URLSearchParams(location.search).get("category");
-  showCategory(categories.has(requested) ? requested : "");
+function scheduleNavigation() {
+  if (!frame) frame = requestAnimationFrame(updateNavigation);
 }
 
-navigation.addEventListener("click", event => {
-  const link = event.target.closest("[data-category]");
-  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
+const legacyAnchors = new Map([
+  ["animation", "animation"],
+  ["aigc", "workflow-pair"],
+  ["ui-brand", "ui-brand"],
+  ["other-works", "new-god"]
+]);
+const url = new URL(location.href);
+const legacyAnchor = legacyAnchors.get(url.searchParams.get("category"));
+if (legacyAnchor && (!url.hash || url.hash === "#featured-projects")) {
+  url.searchParams.delete("category");
+  url.hash = legacyAnchor;
+  history.replaceState(null, "", url);
+  document.fonts.ready.then(() => document.getElementById(legacyAnchor).scrollIntoView({ behavior: "instant" }));
+}
 
-  const category = link.dataset.category;
-  const url = new URL(location.href);
-  if (category) url.searchParams.set("category", category);
-  else url.searchParams.delete("category");
-  url.hash = projects.id;
-  if (url.href !== location.href) history.pushState(null, "", url);
-
-  showCategory(category);
-  projects.scrollIntoView({ block: "start" });
-});
-
-window.addEventListener("popstate", restoreCategory);
-restoreCategory();
+window.addEventListener("scroll", scheduleNavigation, { passive: true });
+window.addEventListener("resize", scheduleNavigation);
+window.addEventListener("hashchange", scheduleNavigation);
+document.fonts.ready.then(scheduleNavigation);
+scheduleNavigation();
