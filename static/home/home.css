@@ -93,7 +93,7 @@ body { font-family: var(--home-sans); }
   gap: var(--row-gap);
   text-align: center;
 }
-.project-list > .project {
+.project-list > :not(.project-pair) {
   /* A paired cover is at least 54% as wide as a solo cover. */
   width: min(1180px, calc((100% - var(--pair-gap)) / 1.08));
   justify-self: center;
