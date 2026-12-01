@@ -1,6 +1,6 @@
 html, body { background: #3408a8; }
 html {
-  --project-rail-width: clamp(7.8rem, 9.5vw, 10.5rem);
+  --gallery-gutter: clamp(116px, 10vw, 180px);
   --home-serif: Newsreader, Georgia, serif;
   --home-sans: Inter, "Microsoft YaHei", "PingFang SC", sans-serif;
 }
@@ -38,7 +38,7 @@ body { font-family: var(--home-sans); }
 
 .information {
   padding: calc(var(--inset) + 6px + 2rem) var(--inset) var(--inset);
-  padding-inline-start: calc(var(--project-rail-width) + var(--inset));
+  padding-inline: var(--gallery-gutter);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
@@ -65,7 +65,6 @@ body { font-family: var(--home-sans); }
   pointer-events: none;
   background: linear-gradient(#5c30d0 8.6667%, #000 39.6667%);
 }
-.project-layout { padding-inline-start: var(--project-rail-width); }
 .project-nav {
   position: fixed;
   z-index: 1;
@@ -73,7 +72,7 @@ body { font-family: var(--home-sans); }
   left: var(--inset);
   display: flex;
   flex-direction: column;
-  width: calc(var(--project-rail-width) - var(--inset));
+  width: calc(var(--gallery-gutter) - var(--inset) - 8px);
   gap: .28rem;
   color: rgb(255 255 255 / 68%);
   font-size: max(12px, .95rem);
@@ -82,43 +81,27 @@ body { font-family: var(--home-sans); }
 .project-nav a { padding: .52em .65em; border-inline-start: 1px solid transparent; }
 .project-nav a[aria-current] { color: white; border-color: currentColor; }
 .project-nav a:hover { color: white; }
-.project-list { width: 95%; margin-inline: auto; padding: var(--inset); text-align: center; }
-.project, .project-art img { display: block; }
-.project { min-width: 0; }
-.project figure { margin: 0; }
-.project-art img { width: 100%; height: auto; }
-.project figcaption { margin-top: 1rem; font-weight: 500; letter-spacing: .012em; }
-.last-look { width: min(100%, 80rem); margin-inline: auto; }
-.film-pair {
+.project-list {
+  width: min(1180px, calc(100% - 2 * var(--gallery-gutter)));
+  margin-inline: auto;
+  padding-block: var(--inset) clamp(36px, 5vw, 72px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 2lh;
-  padding-bottom: 2rem;
+  gap: clamp(36px, 5vw, 72px);
+  text-align: center;
 }
-.research-pair, .identity-pair { display: grid; align-items: start; }
-.research-pair { margin-top: 3lh; grid-template-columns: 11.4054% 31.3% 2.0964% 44.27% 1fr; }
-.thermal-interface { grid-column: 2; }
-.the-bottle { grid-column: 4; }
-.lost-pompeii { width: min(100%, 77.096rem); margin: 4lh auto 0; }
-.workflow-pair {
+.project-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  width: min(100%, 66rem);
-  margin: 3lh auto 0;
+  gap: clamp(12px, 2vw, 28px);
+  align-items: start;
 }
-.workflow-pair .project-art { aspect-ratio: 3 / 2; overflow: hidden; }
-.workflow-pair .project-art img { height: 100%; object-fit: cover; }
-.workflow-pair .comfyui img { object-position: center 55%; }
-.workflow-pair figcaption { margin-top: 1lh; min-height: 3lh; }
-.new-god { width: min(100%, 67.49rem); margin-inline: auto; padding-bottom: 3lh; }
-.hoo-bookstore { width: 59.3%; margin: 1lh 0 0 20.6382%; }
-.scu-museum { width: 61.1%; margin: 2lh 0 0 19.4933%; }
-.identity-pair { margin-top: 2lh; grid-template-columns: 10.7905% 37.7% 4.8134% 37.4% 1fr; }
-.local-symbiosis { grid-area: 1 / 4; padding-bottom: 1lh; }
-.inlightcc { grid-area: 1 / 2; }
-.dreame-ring { width: min(100%, 69.44rem); margin: 2lh auto 0; padding-bottom: 5lh; }
+.project { display: block; min-width: 0; }
+.project figure { margin: 0; }
+.project-art { aspect-ratio: 16 / 9; overflow: hidden; }
+.project-pair .project-art { aspect-ratio: 3 / 2; }
+.project-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.comfyui img { object-position: center 55%; }
+.project figcaption { margin-top: 1rem; font-weight: 500; letter-spacing: .012em; }
 #animation, #workflow-pair, #ui-brand, #new-god { scroll-margin-top: 5rem; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -127,10 +110,12 @@ body { font-family: var(--home-sans); }
 .projects footer { color: rgb(255 255 255 / 85%); }
 
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
-  .cover-title, .project-list { width: 100%; }
+  .cover-title { width: 100%; }
   .information { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: calc(var(--inset) + 6px + 1.5rem); }
   .information > :nth-child(2) { grid-column: 1; }
-  .project-layout { padding-inline-start: 0; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
+  html { --gallery-gutter: clamp(12px, 3vw, 24px); }
   .project-nav {
     position: sticky;
     inset: 0 auto auto;
@@ -148,11 +133,4 @@ body { font-family: var(--home-sans); }
     border-bottom: 1px solid transparent;
   }
   #animation, #workflow-pair, #ui-brand, #new-god { scroll-margin-top: max(5rem, 68px); }
-  .film-pair { gap: var(--inset); }
-  .research-pair { grid-template-columns: 1fr; gap: 1.5rem; }
-  .thermal-interface, .the-bottle { grid-column: 1; }
-  .workflow-pair { width: 100%; }
-  .identity-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-  .local-symbiosis, .inlightcc { grid-area: auto; }
-  .hoo-bookstore, .scu-museum { width: 100%; margin-left: 0; }
 }
