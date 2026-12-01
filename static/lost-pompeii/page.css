@@ -1,0 +1,33 @@
+.scenes {
+  position: relative;
+  margin-top: 3lh;
+  aspect-ratio: 100 / 43.7154;
+}
+.scene {
+  position: absolute;
+  width: var(--width);
+  left: var(--left);
+  top: calc(var(--row) / 43.7154 * 100%);
+}
+.scene:nth-child(1) { --left: 5.90444%; --row: 0; --width: 30.9%; }
+.scene:nth-child(2) { --left: 35.1401%; --row: 6.54875; --width: 34.1%; }
+.scene:nth-child(3) { --left: 66.25836%; --row: 11.649604; --width: 27.5%; }
+.scene:nth-child(4) { --left: 11.77111%; --row: 23.520509; --width: 29.9%; }
+.scene:nth-child(5) { --left: 49.67252%; --row: 25.152902; --width: 33%; }
+
+.board {
+  width: min(100%, calc(var(--height) * var(--ratio)));
+  margin-inline: auto;
+  --ratio: 2.82903226;
+}
+.board:nth-child(1) { --height: 54rem; --ratio: 1.41451613; }
+.board:nth-child(2) { --height: 45rem; }
+.board:nth-child(3) { --height: 55rem; }
+.board:nth-child(4) { --height: 67.8rem; --board-gap: 1lh; }
+.board:nth-child(5) { --height: 68.2rem; --board-gap: 1lh; }
+
+@media (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
+  .scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; aspect-ratio: auto; }
+  .scene { position: static; width: 100%; }
+  .board { width: 100%; }
+}
