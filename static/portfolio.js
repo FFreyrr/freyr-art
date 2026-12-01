@@ -11,18 +11,31 @@ updateClock();
 setInterval(updateClock, 1000);
 
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-const frames = Array.from(document.querySelectorAll(".film, .artwork, .project-art"));
+const frames = Array.from(document.querySelectorAll(".film, .artwork, .project-art"))
+  .filter(frame => !frame.closest(".project-pair"));
+const nearby = new Set(frames);
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) nearby.add(target);
+      else nearby.delete(target);
+    }
+    scheduleEntryScales();
+  }, { rootMargin: "160px 0px" });
+  frames.forEach(frame => observer.observe(frame));
+}
 let pendingFrame = 0;
 function updateEntryScales() {
   pendingFrame = 0;
   if (motionPreference.matches) return;
   const height = window.innerHeight;
-  const progress = frames.map(frame => {
+  const visible = Array.from(nearby);
+  const progress = visible.map(frame => {
     const bounds = frame.getBoundingClientRect();
     const distance = Math.min(height, bounds.height) * .93;
     return Math.min(1, Math.max(0, (height - bounds.top) / distance));
   });
-  frames.forEach((frame, index) => {
+  visible.forEach((frame, index) => {
     frame.style.setProperty("--entry-scale", .875 + .125 * progress[index]);
   });
 }

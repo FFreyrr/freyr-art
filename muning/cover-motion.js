@@ -132,6 +132,12 @@
     const current = ++generation;
     tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
     stage.dataset.scene = tabs[index].dataset.coverTab;
+    const scene = stage.dataset.scene;
+    const sceneImages = stage.querySelectorAll('.cover-deck-' + scene + ' img[data-src], .cover-screen-' + scene + '[data-src]');
+    for (const image of sceneImages) {
+      image.src = image.dataset.src;
+      image.removeAttribute('data-src');
+    }
     syncNavTheme();
     stopMemberPlayback();
     member.inert = true;

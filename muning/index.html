@@ -6,7 +6,7 @@
 <title>Muning 家庭健康戒指 · 王裕设计作品集</title>
 <meta name="description" content="从家庭简报、24 小时状态环，到共享提醒与家庭权限。王裕的 Muning 家庭健康戒指 UI 与视觉系统设计案例。">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" type="font/woff2" href="assets/playfair.woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="assets/cover-hand-fair-768.webp 768w, assets/cover-hand-fair-1024.webp 1024w" imagesizes="(max-width:740px) min(138vw, 85svh, 650px), min(88svh, 64vw, 1050px)" type="image/webp" fetchpriority="high"><link rel="stylesheet" href="style.css?v=67"><script src="app.js?v=36" defer></script><script src="report-motion.js?v=2" defer></script><script src="cover-motion.js?v=34" defer></script>
+<link rel="preload" as="image" imagesrcset="assets/cover-hand-fair-768.webp 768w, assets/cover-hand-fair-1024.webp 1024w" imagesizes="(max-width:740px) min(138vw, 85svh, 650px), min(88svh, 64vw, 1050px)" type="image/webp" fetchpriority="high"><link rel="stylesheet" href="style.css?v=67"><script src="app.js?v=36" defer></script><script src="report-motion.js?v=2" defer></script><script src="cover-motion.js?v=751db61bb3f5" defer></script>
 </head>
 <body>
 <a class="skip" href="#overview">跳到项目介绍</a>
@@ -49,18 +49,18 @@
         </div>
         <div class="cover-deck cover-deck-alerts">
           <div class="cover-card cover-left-upper cover-card-inset">
-            <img src="assets/alert-timeline.webp" width="780" height="300" decoding="async" alt="">
+            <img data-src="assets/alert-timeline.webp" width="780" height="300" decoding="async" alt="">
           </div>
           <div class="cover-card cover-right-upper cover-card-inset">
-            <img src="assets/filter-alerts.webp" width="928" height="93" decoding="async" alt="">
+            <img data-src="assets/filter-alerts.webp" width="928" height="93" decoding="async" alt="">
           </div>
         </div>
         <div class="cover-deck cover-deck-me">
           <div class="cover-card cover-left-upper cover-card-tall cover-night-ring">
-            <img src="assets/me-dark-device-card.webp" width="756" height="542" decoding="async" alt="">
+            <img data-src="assets/me-dark-device-card.webp" width="756" height="542" decoding="async" alt="">
           </div>
           <div class="cover-card cover-right-upper cover-card-inset">
-            <img src="assets/me-dark-vibration.webp" width="708" height="482" decoding="async" alt="">
+            <img data-src="assets/me-dark-vibration.webp" width="708" height="482" decoding="async" alt="">
           </div>
         </div>
       </div>
@@ -70,8 +70,8 @@
           <div class="cover-page-window">
             <div class="cover-page-canvas">
               <div class="cover-family-base" aria-hidden="true"><img src="assets/family.webp?v=2" width="780" height="2356" alt=""></div>
-              <img class="cover-screen-alerts" src="assets/alerts.webp" width="780" height="2178" decoding="async" alt="">
-              <img class="cover-screen-me" src="assets/me-dark.webp" width="780" height="3020" decoding="async" alt="">
+              <img class="cover-screen-alerts" data-src="assets/alerts.webp" width="780" height="2178" decoding="async" alt="">
+              <img class="cover-screen-me" data-src="assets/me-dark.webp" width="780" height="3020" decoding="async" alt="">
               <div class="cover-demo" hidden>
                 <img class="demo-home" alt="">
                 <div class="demo-route" hidden>
@@ -83,8 +83,8 @@
                         <button type="button" data-member-view="day" aria-label="Day View" aria-pressed="true"></button>
                         <button type="button" data-member-view="report" aria-label="Report" aria-pressed="false"></button>
                       </div>
-                      <div class="member-content member-day"><img src="assets/day.webp" width="780" height="2516" alt="Mom的24小时状态和当天指标"></div>
-                      <div class="member-content member-report" hidden><img src="assets/report.webp" width="1170" height="7833" alt="Mom的健康报告，包括睡眠、心率和活动图表" decoding="async"></div>
+                      <div class="member-content member-day"><img loading="lazy" src="assets/day.webp" width="780" height="2516" alt="Mom的24小时状态和当天指标"></div>
+                      <div class="member-content member-report" hidden><img loading="lazy" src="assets/report.webp" width="1170" height="7833" alt="Mom的健康报告，包括睡眠、心率和活动图表" decoding="async"></div>
                     </div>
                   </div>
                 </div>
@@ -142,9 +142,9 @@
 <div class="fam-note f-one"><div class="family-original-note"><h3>家庭简报</h3><p>显示当天需要关注的家人。</p></div></div>
 <div class="fam-note f-two"><figure class="lift avatars"><img loading="lazy" src="assets/avatars.webp?v=2" alt="家庭成员头像，Beatrice 的橙色感叹号表示需要留意"></figure><h3>成员头像</h3><p>右下角标记成员状态。</p></div>
 <div class="family-frame">
-  <div class="family-page paper-screen" data-view="family"><img src="assets/family.webp?v=2" width="780" height="2356" alt="家庭首页完整设计稿"></div>
-  <div class="family-page paper-screen" data-view="empty" inert aria-hidden="true"><img src="assets/empty.webp" width="780" height="1740" alt="首页空状态完整设计稿"></div>
-  <div class="family-page paper-screen" data-view="invite" inert aria-hidden="true"><img src="assets/invite.webp" width="780" height="1884" alt="添加家庭成员完整设计稿"></div>
+  <div class="family-page paper-screen" data-view="family"><img loading="lazy" src="assets/family.webp?v=2" width="780" height="2356" alt="家庭首页完整设计稿"></div>
+  <div class="family-page paper-screen" data-view="empty" inert aria-hidden="true"><img loading="lazy" src="assets/empty.webp" width="780" height="1740" alt="首页空状态完整设计稿"></div>
+  <div class="family-page paper-screen" data-view="invite" inert aria-hidden="true"><img loading="lazy" src="assets/invite.webp" width="780" height="1884" alt="添加家庭成员完整设计稿"></div>
 </div>
 <div class="fam-note f-three"><figure class="lift member"><img loading="lazy" src="assets/watch.webp" alt="Aunt Beatrice 的成员卡，含 Check 标记、心率、血氧和体温"></figure><h3>关注列表</h3><p>CHECK标记需要留意的成员。</p></div>
 <div class="fam-note f-four"><h3>底部导航</h3><p>家庭、提醒、个人三个入口。</p></div>
@@ -407,5 +407,5 @@
 </main>
 <footer id="footer"><div class="shell"><div><img src="assets/mark.svg" width="32" height="33" alt=""><span>Muning</span></div><p>王裕 · 团队作品<br>UI 与视觉系统设计 / 2026.05</p><a href="#top">返回封面 ↑</a></div></footer>
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b395b0c80eca445bbc7d73f53fa05482"}'></script>
+<script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b395b0c80eca445bbc7d73f53fa05482"}'></script>
 </body></html>

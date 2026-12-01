@@ -10,11 +10,15 @@
   <title>FreyrArt — WangYu/Freyr’s Art Portfolio</title>
   <link rel="preload" href="static/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="static/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/portfolio.css">
+  <link rel="stylesheet" href="static/home/home.css?v=66243341907f">
+  <link rel="preconnect" href="https://freyrart.cargo.site">
+  <link rel="preconnect" href="https://build.cargo.site" crossorigin>
   <script>
     if (document.fonts) {
       const root = document.documentElement;
       root.classList.add("home-fonts-pending");
-      document.addEventListener("DOMContentLoaded", async () => {
+      (async () => {
         const fonts = ["350 1rem Inter", "italic 400 1rem Newsreader"];
         const loaded = Promise.all(fonts.map(font => document.fonts.load(font)))
           .then(results => results.every(faces => faces.length > 0), () => false);
@@ -24,12 +28,10 @@
         clearTimeout(timer);
         root.classList.toggle("home-fonts-fallback", !ready);
         root.classList.remove("home-fonts-pending");
-      }, { once: true });
+      })();
     }
   </script>
-  <link rel="stylesheet" href="static/portfolio.css">
-  <link rel="stylesheet" href="static/home/home.css?v=66243341907f">
-  <script defer src="static/portfolio.js"></script>
+  <script defer src="static/portfolio.js?v=efff60693107"></script>
   <script defer src="static/home/title.js?v=397600ca4d7d"></script>
   <script defer src="static/home/projects.js?v=4d56fec57cc2"></script>
   <script defer src="static/home/contact.js?v=e91f2bde0699"></script>
@@ -86,7 +88,7 @@
           <div id="internships">
             <a class="project last-look" href="https://freyrart.cargo.site/p1">
               <figure>
-                <div class="project-art"><img src="static/home/last-look.webp" srcset="static/home/last-look-640.webp 640w, static/home/last-look.webp 1600w" sizes="auto, 95vw" width="8000" height="4500" alt="" loading="lazy" decoding="async"></div>
+                <div class="project-art"><img src="static/home/last-look.webp" srcset="static/home/last-look-640.webp 640w, static/home/last-look-1200.webp 1200w, static/home/last-look.webp 1600w" sizes="auto, 95vw" width="8000" height="4500" alt="" loading="lazy" decoding="async"></div>
                 <figcaption><i>The Last Look</i><br>Visionpro独立空间动画 上海展出<br>2025.1 – 2025.3</figcaption>
               </figure>
             </a>
@@ -210,6 +212,6 @@
       </footer>
     </section>
   </main>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b395b0c80eca445bbc7d73f53fa05482"}'></script>
+<script async type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b395b0c80eca445bbc7d73f53fa05482"}'></script>
 </body>
 </html>

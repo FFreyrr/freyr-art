@@ -102,3 +102,20 @@ stage.addEventListener("touchend", event => {
   }
 }, { passive: true });
 stage.addEventListener("touchcancel", () => { touchStart = undefined; });
+
+const sceneImages = document.querySelectorAll("img[data-motion-src]");
+function loadScene(image) {
+  image.src = image.dataset.motionSrc;
+}
+if ("IntersectionObserver" in window) {
+  const sceneObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      loadScene(entry.target);
+      sceneObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: "100px 0px" });
+  for (const image of sceneImages) sceneObserver.observe(image);
+} else {
+  sceneImages.forEach(loadScene);
+}
