@@ -44,7 +44,7 @@ body { font-family: var(--home-sans); }
   padding: calc(var(--inset) + 6px + 2rem) var(--inset) var(--inset);
   text-align: left;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
 }
 .information h2 {
