@@ -1,4 +1,4 @@
-.last-look-page .film { width: min(100%, 86rem); }
+.last-look-page .film { width: min(100%, 74rem); }
 .last-look-page .film video { aspect-ratio: 16 / 9; background: #111; }
 .last-look-overview { width: min(100%, 64rem); }
 .last-look-spreads { width: min(100%, 115rem); margin-inline: auto; }
